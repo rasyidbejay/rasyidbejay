@@ -1,6 +1,7 @@
 // A planet made of dots, drawn with plain WebGL2. Scrolling moves the camera around it.
 import { smoothstep, spread } from './noise'
 import { RADIUS, PANELS, flight } from './config'
+import { createTouch } from './createTouch'
 import { DOTS_VERT, DOTS_FRAG, PANEL_VERT, PANEL_FRAG, CORE_VERT, CORE_FRAG } from './shaders'
 
 const NOISE = 0.35
@@ -61,15 +62,16 @@ function drawCode() {
 
 /**
  * Returns a function that stops the world and frees everything, or null if WebGL2 is missing.
+ * onOpen receives a project id when its picture is tapped, onTap any other tap, onSpin the start of a drag.
  * onFrame receives { speed, height, forming, chapter } on every drawn frame, for the sound.
  */
-export function createWorld(canvas, { small, still, images, onFrame }) {
+export function createWorld(canvas, { small, still, images, onFrame, onOpen, onTap, onSpin }) {
   const gl = canvas.getContext('webgl2', { antialias: false })
   if (!gl) return null
 
   const root = document.documentElement
   const isDark = () => root.getAttribute('data-theme') === 'dark'
-  const density = small ? 0.42 : 1
+  const density = small ? 0.55 : 1
   const stops = flight(small)
   const abort = new AbortController()
   const { signal } = abort
@@ -122,7 +124,7 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
   const camera = ['V', 'eye', 'asp', 'F']
   let dots, sharp, core
   try {
-    dots = program(DOTS_VERT, DOTS_FRAG, [...camera, 't', 'noise', 'px', 'lite', 'vel', 'mouse', 'obj'])
+    dots = program(DOTS_VERT, DOTS_FRAG, [...camera, 't', 'noise', 'px', 'lite', 'vel', 'mouse', 'wave', 'obj'])
     sharp = program(PANEL_VERT, PANEL_FRAG, [...camera, 'k', 'ar', 'dk'])
     core = program(CORE_VERT, CORE_FRAG, camera)
   } catch {
@@ -178,7 +180,7 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
     ]
   }
 
-  const addPanel = (source, angle, width, height, y0, isCode) => {
+  const addPanel = (source, angle, width, height, y0, { isCode = false, opens } = {}) => {
     const texture = gl.createTexture()
     trash.push(() => gl.deleteTexture(texture))
     gl.bindTexture(gl.TEXTURE_2D, texture)
@@ -196,10 +198,10 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
       { data: new Float32Array(corners), size: 3 },
       { data: new Float32Array(uv), size: 2 },
     ])
-    panels.push({ texture, vao, angle, ratio: width / height, isCode })
+    panels.push({ texture, vao, angle, ratio: width / height, isCode, opens, corners })
   }
 
-  const addPicture = (image, angle, width, amount, dot) => {
+  const addPicture = (image, angle, width, amount, dot, opens) => {
     const w = 640
     const h = Math.round((640 * image.naturalHeight) / image.naturalWidth)
     const { data } = pixels(image, w, h)
@@ -216,7 +218,7 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
       return [...p, edge > 0.93 ? (edge - 0.93) * 4 * rnd() : 0, data[i], data[i + 1], data[i + 2]]
     }
     addDots(amount, make, { kind: PANEL, size: dot, angle, sharpens: true })
-    addPanel(image, angle, width, height, 0, false)
+    addPanel(image, angle, width, height, 0, { opens })
   }
 
   // Work that is not finished yet: a page that is still half dust
@@ -263,7 +265,7 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
       },
       { kind: PANEL, size: small ? 0.42 : 0.52, angle: PANELS.code, sharpens: true },
     )
-    addPanel(c, PANELS.code, width, height, y0, true)
+    addPanel(c, PANELS.code, width, height, y0, { isCode: true })
   }
 
   const addStars = () =>
@@ -320,8 +322,8 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
     const [rb, gist] = await Promise.all([load(images.rbnetwork), load(images.gist)])
     const size = small ? 0.55 : 0.8
     for (const step of [
-      () => rb && addPicture(rb, PANELS.rbnetwork, 3.6, 75000, size),
-      () => gist && addPicture(gist, PANELS.gist, 4.1, 80000, size * 1.4),
+      () => rb && addPicture(rb, PANELS.rbnetwork, 3.6, 75000, size, 'rbnetwork'),
+      () => gist && addPicture(gist, PANELS.gist, 4.1, 80000, size * 1.4, 'gist'),
       addUnfinished,
       () => rb && addPicture(rb, PANELS.page, 3.6, 75000, size),
       addCode,
@@ -385,17 +387,16 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
 
   /* ---------- Drawing ---------- */
 
-  const pointer = { x: 0, y: 0, seen: false }
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType === 'touch') return
-      pointer.x = (e.clientX / window.innerWidth) * 2 - 1
-      pointer.y = 1 - (e.clientY / window.innerHeight) * 2
-      pointer.seen = true
+  const touch = createTouch(canvas, {
+    signal,
+    onSpin: () => onSpin?.(),
+    onTap: (x, y) => {
+      const id = pictureAt(x, y)
+      if (id) return onOpen?.(id)
+      if (!still) touch.ripple(x, y)
+      onTap?.(x)
     },
-    { passive: true, signal },
-  )
+  })
 
   let y = window.scrollY
   let speed = 0
@@ -405,12 +406,35 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
   let turnY = 0
   let cursorX = 9
   let cursorY = 9
+  let push = 0
+  let greeted = false
+  let lens = null
   let width = 0
   let height = 0
   // Slower devices get fewer dots and pixels
   let quality = 1
   let slow = 0
   let frames = 0
+
+  // The project whose sharp picture is under this point of the screen, if any
+  const pictureAt = (x, y) => {
+    if (!lens || lens.altitude > 5) return null
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+    for (const p of panels) {
+      if (!p.opens || sharpness(p.angle - lens.angle) < 0.5) continue
+      const xs = []
+      const ys = []
+      for (let i = 0; i < 12; i += 3) {
+        const v = [0, 1, 2].map((k) => p.corners[i + k] - lens.eye[k])
+        const w = dot(v, lens.f)
+        if (w < 0.2) return null
+        xs.push((dot(v, lens.r) * LENS) / w / lens.aspect)
+        ys.push((dot(v, lens.u) * LENS) / w)
+      }
+      if (x > Math.min(...xs) && x < Math.max(...xs) && y > Math.min(...ys) && y < Math.max(...ys)) return p.opens
+    }
+    return null
+  }
 
   const draw = (now) => {
     const real = (now - last) / 1000 || 0
@@ -433,15 +457,20 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
         }
       }
       const e = 1 - Math.exp(-dt * 3)
-      turnX += (pointer.x - turnX) * e
-      turnY += (pointer.y - turnY) * e
-      if (pointer.seen) {
-        cursorX = cursorX > 5 ? pointer.x : cursorX + (pointer.x - cursorX) * e * 2
-        cursorY = cursorY > 5 ? pointer.y : cursorY + (pointer.y - cursorY) * e * 2
+      if (touch.hovering) {
+        turnX += (touch.x - turnX) * e
+        turnY += (touch.y - turnY) * e
       }
+      // Dots part around the mouse, and a little more around a finger because it hides them
+      const near = touch.pressing || touch.hovering
+      const follow = push < 0.05 ? 1 : 1 - Math.exp(-dt * (touch.pressing ? 18 : 8))
+      if (near) {
+        cursorX += (touch.x - cursorX) * follow
+        cursorY += (touch.y - cursorY) * follow
+      }
+      push += ((touch.pressing ? 1.7 : near ? 1 : 0) - push) * (1 - Math.exp(-dt * 6))
     }
     const pace = dt ? Math.min(1, Math.abs(y - before) / dt / window.innerHeight / 2.2) : 0
-    speed += (pace - speed) * (1 - Math.exp(-dt * 5))
 
     const dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.75) * (quality < 1 ? Math.max(0.6, quality) : 1)
     const w = Math.max(1, Math.floor(canvas.clientWidth * dpr))
@@ -454,8 +483,22 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
 
     const [angle, flying, tilt, sideways] = cameraAt(y)
     const altitude = flying + Math.sin(time * 0.5) * 0.04
+    const ground = 1 - smoothstep(4, 7.5, altitude)
+    const whirl = still ? 0 : touch.step(dt, ground)
+    speed += (Math.min(1, pace + whirl * 0.09) - speed) * (1 - Math.exp(-dt * 5))
+    if (!greeted && time > 2.6 && !still) {
+      greeted = true
+      if (y < 40) touch.ripple(0.4, small ? 0.25 : 0)
+    }
+
+    // Turning the camera around the planet's upright axis looks like the planet spinning
+    const heading = touch.spin + (still ? 0 : (1 - ground) * Math.sin(time * 0.12) * 0.35)
+    const ch = Math.cos(heading)
+    const sh = Math.sin(heading)
     const up = [0, Math.cos(angle), -Math.sin(angle)]
-    const ahead = [0, -Math.sin(angle), -Math.cos(angle)]
+    const north = [0, -Math.sin(angle), -Math.cos(angle)]
+    const ahead = [sh, north[1] * ch, north[2] * ch]
+    const right = [ch, -north[1] * sh, -north[2] * sh]
     const pitch = ((tilt + turnY * 2.5) * Math.PI) / 180
     const yaw = turnX * 0.07 + (still ? 0 : Math.sin(time * 0.23) * 0.012)
     const cp = Math.cos(pitch)
@@ -464,11 +507,11 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
     const sy = Math.sin(yaw)
     const f0 = ahead.map((v, i) => v * cp + up[i] * sp)
     const u0 = up.map((v, i) => v * cp - ahead[i] * sp)
-    const f = [sy, f0[1] * cy, f0[2] * cy]
-    const r = [cy, -f0[1] * sy, -f0[2] * sy]
+    const f = f0.map((v, i) => v * cy + right[i] * sy)
+    const r = right.map((v, i) => v * cy - f0[i] * sy)
     const view = [r[0], u0[0], -f[0], r[1], u0[1], -f[1], r[2], u0[2], -f[2]]
-    const eye = up.map((v) => v * (RADIUS + altitude))
-    eye[0] += sideways
+    const eye = up.map((v, i) => v * (RADIUS + altitude) + right[i] * sideways)
+    lens = { r, u: u0, f, eye, aspect: w / h, angle, altitude }
     const dark = isDark()
 
     const bind = ({ p, u }) => {
@@ -514,7 +557,8 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
     gl.uniform1f(dots.u.px, clamp(h / 440, 1.4, 4))
     gl.uniform1f(dots.u.lite, dark ? 0 : 1)
     gl.uniform1f(dots.u.vel, still ? 0 : speed)
-    gl.uniform2f(dots.u.mouse, cursorX, cursorY)
+    gl.uniform3f(dots.u.mouse, cursorX, cursorY, push)
+    gl.uniform4fv(dots.u.wave, touch.waves)
 
     let forming = 0
     for (const s of sets) {
@@ -542,6 +586,7 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
 
     let chapter = 0
     while (chapter < xs.length - 1 && y >= xs[chapter + 1] - window.innerHeight * 0.25) chapter++
+    if (touch.hovering) root.toggleAttribute('data-opens', Boolean(pictureAt(touch.x, touch.y)))
     onFrame?.({ speed, height: altitude, forming, chapter })
   }
 
@@ -557,6 +602,8 @@ export function createWorld(canvas, { small, still, images, onFrame }) {
     cancelAnimationFrame(raf)
     worker.terminate()
     abort.abort()
+    root.removeAttribute('data-opens')
+    root.removeAttribute('data-spinning')
     resize.disconnect()
     theme.disconnect()
     trash.forEach((free) => free())

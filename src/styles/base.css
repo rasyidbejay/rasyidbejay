@@ -9,6 +9,20 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Taps answer at once, and holding a button does not select its label */
+a,
+button {
+  touch-action: manipulation;
+}
+button,
+.btn,
+.home-btn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 body {
@@ -217,4 +231,24 @@ html.lenis body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Press feedback, mainly for touch where nothing hovers */
+.btn,
+.home-btn,
+.world-sound,
+.nav__menu,
+.nav__theme,
+.menu__theme,
+.work-row__thumb,
+.shot {
+  transition-property: background, color, border-color, scale;
+  transition-duration: 0.3s, 0.3s, 0.3s, 0.14s;
+  transition-timing-function: ease, ease, ease, var(--ease-out);
+}
+:is(.btn, .home-btn, .world-sound, .nav__menu, .nav__theme, .menu__theme):active {
+  scale: 0.96;
+}
+a.work-row:active .work-row__thumb {
+  scale: 0.98;
 }

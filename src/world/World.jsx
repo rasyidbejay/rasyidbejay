@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Volume2, VolumeX } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Rotate3d, Volume2, VolumeX } from 'lucide-react'
 import { prefersReducedMotion } from '../lib/motion'
 import { createWorld } from './createWorld'
 import { createSound } from './createSound'
@@ -23,6 +24,9 @@ export default function World() {
   const [small, setSmall] = useState(() => window.matchMedia(NARROW).matches)
   const [restarts, setRestarts] = useState(0)
   const soundButton = useRef(null)
+  const navigate = useNavigate()
+  const open = useRef(null)
+  const [hint, setHint] = useState(() => !prefersReducedMotion())
   const [muted, setMuted] = useState(savedMute)
   const [running, setRunning] = useState(false)
   const playing = running && !muted
@@ -35,6 +39,10 @@ export default function World() {
   }, [])
 
   useEffect(() => {
+    open.current = (id) => navigate(`/projects/${id}`)
+  }, [navigate])
+
+  useEffect(() => {
     const el = canvas.current
     const onLost = (e) => e.preventDefault()
     const onRestored = () => setRestarts((n) => n + 1)
@@ -44,7 +52,13 @@ export default function World() {
       small,
       still: prefersReducedMotion(),
       images: IMAGES,
-      onFrame: (state) => sound.current?.follow(state),
+      onFrame: (state) => {
+        sound.current?.follow(state)
+        if (state.chapter > 0) setHint(false)
+      },
+      onOpen: (id) => open.current(id),
+      onTap: (x) => sound.current?.tap(x),
+      onSpin: () => setHint(false),
     })
     return () => {
       el.removeEventListener('webglcontextlost', onLost)
@@ -93,10 +107,22 @@ export default function World() {
   return (
     <>
       <canvas ref={canvas} className="world" aria-hidden="true" />
-      <button ref={soundButton} type="button" className="world-sound" onClick={toggleSound}>
-        <Icon size={16} aria-hidden="true" />
-        {playing ? 'Mute' : 'Play sound'}
-      </button>
+      <div className="world-bar">
+        <p className={`world-hint ${hint ? '' : 'is-done'}`} aria-hidden="true">
+          <Rotate3d size={18} />
+          Drag to spin
+        </p>
+        <button
+          ref={soundButton}
+          type="button"
+          className="world-sound"
+          onClick={toggleSound}
+          aria-label={playing ? 'Mute' : 'Play sound'}
+        >
+          <Icon size={18} aria-hidden="true" />
+          <span>{playing ? 'Mute' : 'Play sound'}</span>
+        </button>
+      </div>
     </>
   )
 }

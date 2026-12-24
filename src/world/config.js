@@ -11,7 +11,7 @@ export function flight(small) {
   const tilt = small ? -31 : -24
   const at = (angle) => [angle - back, height, tilt, 0]
   return [
-    ['top', 0, small ? 13 : 7.6, small ? -74 : -66, small ? 0 : -4.6],
+    ['top', 0, small ? 15 : 7.6, small ? -78 : -66, small ? -5.5 : -4.6],
     ['work', 0.32, 3.3, small ? -46 : -40, 0],
     ['w-rbnetwork', ...at(PANELS.rbnetwork)],
     ['w-gist', ...at(PANELS.gist)],
@@ -19,6 +19,6 @@ export function flight(small) {
     ['readers', ...at(PANELS.page)],
     ['machines', ...at(PANELS.code + (small ? 0 : 0.1))],
     ['about', 4.75, 3.4, -38, 0],
-    ['contact', Math.PI * 2, small ? 13 : 9.5, small ? -74 : -64, small ? 0 : -5.5],
+    ['contact', Math.PI * 2, small ? 15 : 9.5, small ? -78 : -64, -5.5],
   ]
 }

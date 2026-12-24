@@ -1,6 +1,8 @@
 // All sound is made in the browser, so there are no audio files to download.
 const NOTES = [146.83, 220, 293.66, 329.63, 440, 369.99, 493.88, 440, 587.33]
 
+const TAP_NOTES = [293.66, 369.99, 440, 587.33, 739.99]
+
 // onChange receives true once the browser lets sound through, false when it stops.
 export function createSound(onChange) {
   const Ctx = window.AudioContext || window.webkitAudioContext
@@ -83,7 +85,7 @@ export function createSound(onChange) {
   echo.connect(feedback).connect(echo)
   feedback.connect(master)
 
-  const chime = (i) => {
+  const chime = (note, volume = 1) => {
     const t = ctx.currentTime
     for (const [ratio, level] of [
       [1, 0.13],
@@ -92,9 +94,9 @@ export function createSound(onChange) {
     ]) {
       const o = ctx.createOscillator()
       const g = gain(0)
-      o.frequency.value = NOTES[i % NOTES.length] * ratio
+      o.frequency.value = note * ratio
       g.gain.setValueAtTime(0, t)
-      g.gain.linearRampToValueAtTime(level, t + 0.02)
+      g.gain.linearRampToValueAtTime(level * volume, t + 0.02)
       g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4 / ratio)
       o.connect(g).connect(chimes)
       o.start(t)
@@ -128,7 +130,11 @@ export function createSound(onChange) {
       glide(humTone.frequency, 170 + Math.max(0, 9 - height) * 38 + speed * 300, 0.4)
       glide(sand.gain, forming * Math.min(1, 0.08 + speed * 3) * 0.3)
       glide(sandTone.frequency, 2400 + forming * 2600)
-      if (moved) chime(now)
+      if (moved) chime(NOTES[now % NOTES.length])
+    },
+    // A soft note for a tap, higher towards the right of the screen (x runs from -1 to 1)
+    tap(x) {
+      if (on) chime(TAP_NOTES[Math.min(4, Math.floor(((x + 1) / 2) * 5))], 0.6)
     },
     close() {
       clearTimeout(timer)

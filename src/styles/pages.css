@@ -122,8 +122,10 @@
   margin-top: var(--s-4);
   transition: transform 0.7s var(--ease-out);
 }
-.next:hover .next__name {
-  transform: translateX(var(--s-5));
+@media (hover: hover) and (pointer: fine) {
+  .next:hover .next__name {
+    transform: translateX(var(--s-5));
+  }
 }
 
 /* About */
@@ -183,8 +185,10 @@
   color: var(--rb-text-secondary);
   transition: color 0.3s ease;
 }
-.toolkit__items li:hover {
-  color: var(--rb-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .toolkit__items li:hover {
+    color: var(--rb-text-primary);
+  }
 }
 .certs {
   margin-top: var(--s-8);
@@ -199,8 +203,10 @@
   border-bottom: 1px solid var(--rb-border);
   transition: opacity 0.4s ease, padding 0.6s var(--ease-out);
 }
-a.cert:hover {
-  padding-left: var(--s-4);
+@media (hover: hover) and (pointer: fine) {
+  a.cert:hover {
+    padding-left: var(--s-4);
+  }
 }
 .cert__when {
   display: grid;
@@ -282,11 +288,60 @@ a.cert:hover {
 }
 
 @media (max-width: 700px) {
+  .page-hero {
+    padding-top: calc(var(--nav-h) + var(--s-8) + env(safe-area-inset-top, 0px));
+    padding-bottom: var(--s-7);
+  }
+  .page-hero__sub {
+    margin-top: var(--s-5);
+  }
   .section {
-    padding-block: var(--s-9);
+    padding-block: var(--s-8);
+  }
+  .section--tight,
+  .about {
+    padding-top: 0;
+  }
+  .toolkit,
+  .certs {
+    margin-top: var(--s-6);
+  }
+  .toolkit__items {
+    gap: 4px var(--s-4);
+    font-size: 24px;
+  }
+  .back {
+    padding-block: 10px;
+    margin-bottom: var(--s-4);
+  }
+  .detail__actions .magnetic,
+  .detail__actions .btn {
+    width: 100%;
+    justify-content: center;
   }
   .detail__meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-5);
+  }
+  .detail__media {
+    padding-top: var(--s-6);
+  }
+  .detail__shots {
+    gap: var(--s-3);
+  }
+  .shot {
+    border-radius: var(--rb-radius-lg);
+  }
+  .detail__about {
+    font-size: 19px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .next {
+    padding-block: var(--s-8);
+  }
+  .next__name {
+    font-size: clamp(36px, 11.5vw, 72px);
   }
   .section__head {
     flex-direction: column;

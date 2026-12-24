@@ -9,7 +9,8 @@ layout(location=2)in vec4 r;
 uniform mat3 V;
 uniform vec3 eye;
 uniform float t,asp,noise,px,lite,vel,F;
-uniform vec2 mouse;
+uniform vec3 mouse;
+uniform vec4 wave[3];
 uniform vec4 obj;
 out vec3 col;
 out float al;
@@ -31,8 +32,17 @@ void main(){
   float w=-v.z;
   vec2 s=v.xy*F/w;
   s.x/=asp;
-  vec2 d=(s-mouse)*vec2(asp,1.);
-  s+=normalize(d+1e-4)*exp(-dot(d,d)*26.)*(.03+.09*r.y)/vec2(asp,1.);
+  vec2 d=(s-mouse.xy)*vec2(asp,1.);
+  s+=normalize(d+1e-4)*exp(-dot(d,d)*26.)*(.03+.09*r.y)*mouse.z/vec2(asp,1.);
+  float glow=0.;
+  for(int i=0;i<3;i++){
+    if(wave[i].w<=0.)continue;
+    vec2 e=(s-wave[i].xy)*vec2(asp,1.);
+    float l=length(e)+1e-4,g=(l-wave[i].z*1.15)*7.;
+    float ring=exp(-g*g)*wave[i].w;
+    s+=e/l*ring*(.05+.13*r.y)/vec2(asp,1.);
+    glow+=ring;
+  }
   gl_Position=vec4(s*w,(w*1.002-.2),w);
   if(w<.12)gl_Position=vec4(2,2,2,1);
   if(kind<.5||kind>1.5){
@@ -48,9 +58,10 @@ void main(){
     if(lite>.5)col=pow(col,vec3(1.3))*mix(1.,.72,smoothstep(.35,.95,L));
     else col=col*1.08+mix(.12,0.,smoothstep(0.,.3,L))*vec3(.8,.95,1.3);
   }
+  col=mix(col,mix(vec3(1.,.86,.68),vec3(.86,.25,.04),lite),min(glow,1.)*.75);
   al=smoothstep(.15,1.2,w);
   if(kind>.5&&kind<1.5&&r.y*.98<obj.w)gl_Position=vec4(2,2,2,1);
-  gl_PointSize=clamp(px*obj.y*(1.+r.z*.7)*6./w,1.,px*7.);
+  gl_PointSize=clamp(px*obj.y*(1.+r.z*.7)*(1.+glow*.7)*6./w,1.,px*7.);
 }
 `
 

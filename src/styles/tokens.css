@@ -31,7 +31,8 @@
   --s-10: 128px;
   --s-11: 192px;
 
-  --gutter: clamp(24px, 4vw, 48px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --gutter: max(clamp(20px, 4vw, 48px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --nav-h: 72px;
 
   /* Type scale. Display sizes are fluid and tight. */

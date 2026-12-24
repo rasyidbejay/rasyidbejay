@@ -9,30 +9,75 @@
   height: 100%;
   pointer-events: none;
 }
-.world-sound {
+.world-bar {
   position: fixed;
   right: var(--gutter);
-  bottom: 20px;
+  bottom: calc(20px + var(--safe-b));
   z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.world-hint {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--rb-radius-pill);
+  background: var(--rb-bg);
+  font-size: 14px;
+  transition: opacity 0.5s ease;
+}
+.world-hint.is-done {
+  opacity: 0;
+}
+.world-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
   padding: 0 18px;
   border: 1px solid var(--rb-border);
   border-radius: var(--rb-radius-pill);
   background: var(--rb-bg);
   color: var(--rb-text-primary);
   font-size: 14px;
-  transition: border-color 0.3s ease;
+  pointer-events: auto;
 }
-.world-sound:hover {
-  border-color: var(--rb-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .world-sound:hover {
+    border-color: var(--rb-text-primary);
+  }
+  .home-sec {
+    cursor: grab;
+  }
+  .home-sec > * {
+    cursor: auto;
+  }
+  .home-sec .home-btn {
+    cursor: pointer;
+  }
+  [data-opens] .home-sec {
+    cursor: pointer;
+  }
+  [data-spinning] .home-sec {
+    cursor: grabbing;
+  }
+}
+/* Keep the end of the footer clear of the sound button */
+body:has(.world-bar) .footer {
+  padding-bottom: calc(88px + var(--safe-b));
 }
 
 .home {
   position: relative;
   z-index: 1;
+  /* Up and down scrolls the page. Sideways drags belong to the planet. */
+  touch-action: pan-y pinch-zoom;
 }
 .home-sec {
   min-height: 190svh;
@@ -99,20 +144,43 @@
   text-shadow: none;
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-.home-btn:hover {
-  background: var(--rb-bg);
-  color: var(--rb-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .home-btn:hover {
+    background: var(--rb-bg);
+    color: var(--rb-text-primary);
+  }
 }
 .home-btn--ghost {
   background: var(--rb-bg);
   color: var(--rb-text-primary);
   border-color: var(--rb-border);
 }
-.home-btn--ghost:hover {
-  border-color: var(--rb-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .home-btn--ghost:hover {
+    border-color: var(--rb-text-primary);
+  }
 }
 
 @media (max-width: 760px) {
+  /* The tallest the screen gets, so the planet does not jump when the address bar hides */
+  .world {
+    height: 100lvh;
+  }
+  .world-bar {
+    left: var(--gutter);
+    justify-content: space-between;
+  }
+  .world-hint {
+    padding: 0;
+    background: none;
+    font-size: 15px;
+  }
+  .world-sound {
+    padding: 0;
+  }
+  .world-sound span {
+    display: none;
+  }
   /* Quiet the dots behind the text, which sits at the bottom on phones */
   .home::before {
     content: '';
@@ -120,22 +188,49 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--rb-bg) 88%, transparent) 78%);
+    background: linear-gradient(transparent 52%, color-mix(in srgb, var(--rb-bg) 86%, transparent) 76%);
   }
   .home-sec {
+    min-height: 165svh;
     justify-content: flex-end;
-    padding-bottom: 96px;
+    padding-bottom: calc(92px + var(--safe-b));
   }
+  .home-hero,
   .home-contact {
-    justify-content: center;
+    min-height: 100svh;
+  }
+  .home-hero__line {
+    margin-bottom: 14px;
+  }
+  .home-hero__name {
+    font-size: min(23.4vw, 15svh);
+  }
+  .home-h2 {
+    font-size: min(13.4vw, 84px);
+    text-wrap: pretty;
   }
   .home-text {
-    margin-top: 12px;
+    margin-top: 14px;
+    font-size: 18px;
+    line-height: 1.45;
   }
   .home-btn {
-    margin-top: 18px;
+    justify-content: center;
+    min-height: 56px;
+    margin-top: 22px;
+    font-size: 17px;
   }
   .home-actions {
-    gap: 0 12px;
+    width: 100%;
+    margin-top: 24px;
+    flex-direction: column;
+  }
+  .home-actions .home-btn {
+    margin-top: 0;
+  }
+}
+@media (max-width: 480px) {
+  .home-btn {
+    width: 100%;
   }
 }
