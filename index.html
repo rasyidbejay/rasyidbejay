@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
 <script>
 (function () {
   var d = document.documentElement;
-  try { if (localStorage.getItem('rb-theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {}
+  try { if (localStorage.getItem('rb-theme') === 'light') d.removeAttribute('data-theme'); } catch (e) {}
   try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('js-motion'); } catch (e) {}
 })();
 </script>
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Rashid Abdullah builds small corners of the internet: websites, search visibility and his own web tools, from Kuala Lumpur, Malaysia." />
-    <meta name="theme-color" content="#E9EBEC" />
+    <meta name="theme-color" content="#08090B" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
