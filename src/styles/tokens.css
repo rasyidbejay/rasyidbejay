@@ -1,14 +1,14 @@
-/* Design tokens. Warm neutrals with one signal blue. Light and dark are both first-class. */
+/* Design tokens. Cool neutrals with one warm accent, taken from the dot world. Light and dark are both first-class. */
 :root {
-  --rb-bg: #eeeeeb;
-  --rb-bg-secondary: #e4e4e0;
-  --rb-bg-tertiary: #d9d9d4;
-  --rb-text-primary: #0e0e0e;
-  --rb-text-secondary: #5d5d58;
-  --rb-text-tertiary: #8a8a84;
-  --rb-border: #cfcfca;
-  --rb-border-subtle: #dededa;
-  --rb-accent: #3a5bff;
+  --rb-bg: #e9ebec;
+  --rb-bg-secondary: #dfe2e4;
+  --rb-bg-tertiary: #d3d7da;
+  --rb-text-primary: #0d0f12;
+  --rb-text-secondary: #4d5359;
+  --rb-text-tertiary: #5f666d;
+  --rb-border: #c3c8cc;
+  --rb-border-subtle: #d6dadd;
+  --rb-accent: #a8431c;
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
 
@@ -48,15 +48,15 @@
 }
 
 [data-theme='dark'] {
-  --rb-bg: #070707;
-  --rb-bg-secondary: #121212;
-  --rb-bg-tertiary: #1c1c1b;
-  --rb-text-primary: #f2f2ef;
-  --rb-text-secondary: #9b9b95;
-  --rb-text-tertiary: #6e6e69;
-  --rb-border: #2c2c2a;
-  --rb-border-subtle: #1c1c1b;
-  --rb-accent: #8fa4ff;
+  --rb-bg: #08090b;
+  --rb-bg-secondary: #101215;
+  --rb-bg-tertiary: #1a1d21;
+  --rb-text-primary: #eef0f2;
+  --rb-text-secondary: #9ba2aa;
+  --rb-text-tertiary: #858d96;
+  --rb-border: #262a30;
+  --rb-border-subtle: #1a1d21;
+  --rb-accent: #e58a60;
 
   color-scheme: dark;
 }
