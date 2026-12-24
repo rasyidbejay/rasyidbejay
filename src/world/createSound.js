@@ -1,10 +1,12 @@
 // All sound is made in the browser, so there are no audio files to download.
 const NOTES = [146.83, 220, 293.66, 329.63, 440, 369.99, 493.88, 440, 587.33]
 
-export function createSound() {
+// onChange receives true once the browser lets sound through, false when it stops.
+export function createSound(onChange) {
   const Ctx = window.AudioContext || window.webkitAudioContext
   if (!Ctx) return null
   const ctx = new Ctx()
+  ctx.onstatechange = () => onChange(ctx.state === 'running')
   let on = false
   let chapter = -1
   let timer
@@ -107,7 +109,7 @@ export function createSound() {
   document.addEventListener('visibilitychange', onVisibility)
 
   return {
-    // Must first be called from a click, because browsers block sound until then
+    // Browsers may hold the sound back until this is called from a click, tap or key press
     toggle(next) {
       on = next
       clearTimeout(timer)
@@ -131,6 +133,7 @@ export function createSound() {
     close() {
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', onVisibility)
+      ctx.onstatechange = null
       ctx.close()
     },
   }
