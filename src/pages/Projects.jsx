@@ -19,7 +19,7 @@ export default function Projects() {
           <SplitText text="I make." trigger="load" delay={120} />
         </h1>
         <Reveal as="p" trigger="load" delay={400} className="lead page-hero__sub">
-          Products I build and run myself, with more on the way.
+          Products I build and run myself, and immersive websites.
         </Reveal>
       </section>
 

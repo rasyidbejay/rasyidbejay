@@ -1,4 +1,4 @@
-// Single source of truth for Work. Own products only.
+// Single source of truth for Work: own products and immersive websites.
 // Items with `soon: true` are empty placeholders: listed, but not clickable and with no detail page.
 export const projects = [
   {
@@ -46,8 +46,48 @@ export const projects = [
       { src: '/gist-laptop.webp', alt: 'Gist agent chat on a laptop next to the chat list on an iPhone' },
     ],
   },
-  { id: 'soon-2', soon: true, name: 'Coming soon' },
-  { id: 'soon-3', soon: true, name: 'Coming soon' },
+  {
+    id: 'the-snack-loft',
+    category: 'Immersive website',
+    name: 'The Snack Loft',
+    subtitle: 'A playful site for a snack café',
+    title: 'The Snack Loft',
+    role: 'Designed and built',
+    desc: 'A playful website for a snack café and snack shop in Bangsar, Kuala Lumpur. Grab the snack stickers and throw them, then climb the stairs as you scroll.',
+    about:
+      'The shop is upstairs, so the whole site is built around climbing up to the Loft. Snack stickers fall into a pile you can push, drag and throw. Kip, a chip-bag mascot, hops up three floors as you scroll, and the bestseller shelf slides sideways. Pick a snack box size and it fills up with real physics. On phones, tilting the screen moves the pile. It uses no WebGL or video, so it stays light.',
+    tools: ['Astro', 'GSAP ScrollTrigger', 'Matter.js physics', 'Lenis smooth scroll', 'Phone tilt', 'WhatsApp enquiries'],
+    live: 'https://the-snack-loft.netlify.app',
+    github: null,
+    image: '/snack-loft.webp',
+    imageAlt: 'The Snack Loft home page with a pile of snack stickers under the headline',
+    gallery: [
+      { src: '/snack-loft-stairs.webp', alt: 'Kip the mascot at the top of the stairs beside a neon sign' },
+      { src: '/snack-loft-builder.webp', alt: 'Snack box builder with a Classic box full of snacks' },
+      { src: '/snack-loft-menu.webp', alt: 'Snack menu with filters and search' },
+    ],
+  },
+  {
+    id: 'muay-gear-th',
+    category: 'Immersive website',
+    name: 'Muay Gear TH',
+    subtitle: 'A scroll-driven shop for Muay Thai gear',
+    title: 'Muay Gear TH',
+    role: 'Designed and built',
+    desc: 'A scroll-driven shop for hand-made Muay Thai gear from Bangkok, with ring ropes that react to your cursor and gloves you can turn in 3D.',
+    about:
+      'The site tells the story of how the gear is made, then helps people buy the right size. Ring ropes on the home page move with your cursor or finger. Gloves and shin guards are 3D models you can turn and recolour. A size helper suggests glove weight, shin guard size and wrap length, and gyms can work out a wholesale estimate as they go. The front end is complete. Checkout is not connected yet.',
+    tools: ['Three.js', 'GSAP ScrollTrigger', 'Canvas rope physics', 'Lenis smooth scroll', 'Size helper', 'Wholesale estimator'],
+    live: 'https://muay-gear-th.netlify.app',
+    github: null,
+    image: '/muay-gear.webp',
+    imageAlt: 'Muay Gear TH home page with red, white and blue ring ropes across the screen',
+    gallery: [
+      { src: '/muay-gear-product.webp', alt: 'Product page with a red training glove in 3D' },
+      { src: '/muay-gear-story.webp', alt: 'Workshop story page with a large headline' },
+      { src: '/muay-gear-size.webp', alt: 'Size guide with sliders for weight and height' },
+    ],
+  },
 ]
 
 export const liveProjects = projects.filter((p) => !p.soon)

@@ -221,30 +221,6 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
     addPanel(image, angle, width, height, 0, { opens })
   }
 
-  // Work that is not finished yet: a page that is still half dust
-  const addUnfinished = () => {
-    const lines = [2.2, 1.7, 2]
-    addDots(
-      26000,
-      () => {
-        const q = rnd()
-        let x = (rnd() - 0.5) * 3.5
-        let y = (rnd() - 0.5) * 2.5
-        if (q < 0.34) {
-          if (rnd() < 0.58) y = rnd() < 0.5 ? -1.25 : 1.25
-          else x = rnd() < 0.5 ? -1.75 : 1.75
-        } else if (q < 0.6) {
-          const k = (rnd() * 3) | 0
-          y = 0.75 - k * 0.42 + rnd() * 0.16
-          x = -1.4 + rnd() * lines[k]
-        }
-        const loose = clamp((x + 0.5) / 1.8, 0, 1) * 1.3 * rnd() + (q > 0.6 ? rnd() * 0.6 : 0)
-        return [...stand(PANELS.soon, x, y, spread() * 0.03), loose, 120, 170, 255]
-      },
-      { kind: PANEL, size: 0.75, angle: PANELS.soon },
-    )
-  }
-
   const addCode = () => {
     const c = drawCode()
     const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height)
@@ -319,12 +295,15 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
   const build = async () => {
     addStars()
     const load = (src) => loadImage(src).catch(() => null)
-    const [rb, gist] = await Promise.all([load(images.rbnetwork), load(images.gist)])
+    const [rb, gist, snack, muay] = await Promise.all(
+      [images.rbnetwork, images.gist, images.snack, images.muay].map(load),
+    )
     const size = small ? 0.55 : 0.8
     for (const step of [
       () => rb && addPicture(rb, PANELS.rbnetwork, 3.6, 75000, size, 'rbnetwork'),
       () => gist && addPicture(gist, PANELS.gist, 4.1, 80000, size * 1.4, 'gist'),
-      addUnfinished,
+      () => snack && addPicture(snack, PANELS.snack, 3.6, 80000, size * 1.1, 'the-snack-loft'),
+      () => muay && addPicture(muay, PANELS.muay, 3.6, 80000, size * 1.1, 'muay-gear-th'),
       () => rb && addPicture(rb, PANELS.page, 3.6, 75000, size),
       addCode,
     ]) {

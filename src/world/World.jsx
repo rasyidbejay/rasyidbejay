@@ -7,7 +7,12 @@ import { createSound } from './createSound'
 
 const NARROW = '(max-width: 760px)'
 const SOUND_KEY = 'rb-sound'
-const IMAGES = { rbnetwork: '/rbnetwork.webp', gist: '/gist.webp' }
+const IMAGES = {
+  rbnetwork: '/rbnetwork.webp',
+  gist: '/gist.webp',
+  snack: '/snack-loft.webp',
+  muay: '/muay-gear.webp',
+}
 
 const savedMute = () => {
   try {

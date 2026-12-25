@@ -46,9 +46,20 @@ export default function Home() {
           </Link>
         </section>
 
-        <section className="home-sec" id="w-soon">
-          <h3 className="home-h2">Coming soon</h3>
-          <p className="home-text">Two more, still taking shape.</p>
+        <section className="home-sec" id="w-snack">
+          <h3 className="home-h2">The Snack Loft</h3>
+          <p className="home-text">An immersive website for a snack café, with stickers you can grab and throw.</p>
+          <Link className="home-btn home-btn--ghost" to="/projects/the-snack-loft">
+            See The Snack Loft
+          </Link>
+        </section>
+
+        <section className="home-sec" id="w-muay">
+          <h3 className="home-h2">Muay Gear TH</h3>
+          <p className="home-text">An immersive website for Muay Thai gear, with gloves you can turn in 3D.</p>
+          <Link className="home-btn home-btn--ghost" to="/projects/muay-gear-th">
+            See Muay Gear TH
+          </Link>
         </section>
 
         <section className="home-sec" id="readers">

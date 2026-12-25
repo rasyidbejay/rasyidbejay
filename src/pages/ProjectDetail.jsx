@@ -79,7 +79,7 @@ export default function ProjectDetail() {
         {project.gallery ? (
           // Device mockups are shown whole: no parallax overscan, which would crop their edges.
           <div className="detail__shots">
-            {[{ src: project.image, alt: `${project.name} on desktop and iPhone` }, ...project.gallery].map((g) => (
+            {[{ src: project.image, alt: project.imageAlt || `${project.name} on desktop and iPhone` }, ...project.gallery].map((g) => (
               <Reveal key={g.src}>
                 <div className="shot">
                   <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />

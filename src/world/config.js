@@ -2,7 +2,7 @@
 export const RADIUS = 10
 
 // Where each upright panel stands on the planet
-export const PANELS = { rbnetwork: 1.15, gist: 1.85, soon: 2.5, page: 3.35, code: 3.85 }
+export const PANELS = { rbnetwork: 1.15, gist: 1.85, snack: 2.55, muay: 3.25, page: 3.95, code: 4.45 }
 
 // One stop per section, matched by element id: [id, angle, height, tilt in degrees, sideways]
 export function flight(small) {
@@ -15,10 +15,11 @@ export function flight(small) {
     ['work', 0.32, 3.3, small ? -46 : -40, 0],
     ['w-rbnetwork', ...at(PANELS.rbnetwork)],
     ['w-gist', ...at(PANELS.gist)],
-    ['w-soon', ...at(PANELS.soon)],
+    ['w-snack', ...at(PANELS.snack)],
+    ['w-muay', ...at(PANELS.muay)],
     ['readers', ...at(PANELS.page)],
     ['machines', ...at(PANELS.code + (small ? 0 : 0.1))],
-    ['about', 4.75, 3.4, -38, 0],
+    ['about', 5.15, 3.4, -38, 0],
     ['contact', Math.PI * 2, small ? 15 : 9.5, small ? -78 : -64, -5.5],
   ]
 }
