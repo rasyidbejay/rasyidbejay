@@ -94,7 +94,7 @@ const list = [
     about:
       'Many AI crawlers do not run scripts, so a page that looks fine to people can be empty to them. Terang, which is Malay for bright, makes that easy to see. It pulls out the text that is left without scripts, runs 12 checks and says how to fix each one that fails. Everything happens in the browser, so a pasted page is never uploaded.',
     tools: ['JavaScript', 'No framework or build step', '12 page checks', 'JSON-LD reader', 'Automated tests', 'Works on phones'],
-    live: '/terang/',
+    live: 'https://terang-reader.netlify.app',
     github: null,
     image: '/terang.webp',
     imageAlt: 'Terang on a bright yellow page, with HTML on the left and the readable text on the right',

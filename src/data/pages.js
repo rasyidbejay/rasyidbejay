@@ -65,7 +65,7 @@ export const pages = [
     description: p.desc,
     image: p.image,
     data: [
-      { '@type': 'CreativeWork', name: p.name, description: p.desc, image: SITE + p.image, creator: person, ...(p.live && { sameAs: new URL(p.live, SITE).href }) },
+      { '@type': 'CreativeWork', name: p.name, description: p.desc, image: SITE + p.image, creator: person, ...(p.live && { sameAs: p.live }) },
       crumbs(['Work', '/projects'], [p.name, `/projects/${p.id}`]),
     ],
   })),
