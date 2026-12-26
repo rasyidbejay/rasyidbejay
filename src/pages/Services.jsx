@@ -72,7 +72,7 @@ export default function Services() {
                     See it in{' '}
                     {work.map((p, i) => (
                       <span key={p.id}>
-                        {i > 0 && ' and '}
+                        {i > 0 && (i === work.length - 1 ? ' and ' : ', ')}
                         <Link className="link" to={`/projects/${p.id}`}>
                           {p.name}
                         </Link>

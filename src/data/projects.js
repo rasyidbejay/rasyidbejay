@@ -137,6 +137,62 @@ const list = [
     },
   },
   {
+    id: 'sample-seo-geo',
+    type: 'seo-geo',
+    tags: ['Sample project', 'Frontend'],
+    name: 'Sample: Kipas Biru',
+    subtitle: 'A made-up aircond company, before and after',
+    title: 'Sample SEO + GEO project: a local service page',
+    role: 'SEO, GEO, writing and design',
+    desc: 'This is a sample. Kipas Biru is an aircond company I made up, to show how I turn a thin page into one that Google and AI assistants can read.',
+    about:
+      'Many small business sites say "Welcome to our website" and put their prices inside a picture. A person can work it out. A search engine or AI assistant has little to go on. I made both versions of this page: a typical thin one, then the one I would build in its place. The company and its prices are invented. The checks are real, and I ran them on both pages.',
+    tools: ['HTML and CSS', 'JSON-LD structured data', 'Local service page', 'Question headings', 'Mobile layout'],
+    live: null,
+    github: null,
+    image: '/sample-seo.webp',
+    imageAlt: 'Sample page after the work: a blue page headed Aircond service in Petaling Jaya from RM99, with a large fan',
+    gallery: [
+      { src: '/sample-seo-before.webp', alt: 'Sample page before the work: a Welcome To Our Website banner and a price list inside a picture' },
+      { src: '/sample-seo-reads.webp', alt: 'What a machine reads on each page: almost nothing before, then a title, description, headings, prices and structured data' },
+      { src: '/sample-seo-phones.webp', alt: 'The new sample page on three phone screens: opening, prices and questions' },
+    ],
+    picturesFirst: true,
+    caseStudy: {
+      compare: {
+        title: 'The same company, two pages',
+        note: 'The word count leaves out the sample label at the top of each page.',
+        rows: [
+          { label: 'Page title', before: 'Home', after: 'Aircond service in Petaling Jaya from RM99 | Kipas Biru' },
+          { label: 'Description', before: 'None', after: '147 characters, with areas and prices' },
+          { label: 'Main heading', before: 'None', after: 'Says the service, place and price' },
+          { label: 'Questions used as headings', before: 'None', after: '5, each answered right below' },
+          { label: 'Prices a machine can read', before: 'None, they are in a picture', after: '4' },
+          { label: 'Words on the page', before: '40', after: '198' },
+          { label: 'Structured data', before: 'None', after: 'Business, service and breadcrumb' },
+        ],
+      },
+      done: {
+        title: 'What I would do for a real client',
+        items: [
+          { name: 'Answer first', text: 'The opening lines say what the company does, where, and for how much. They still make sense when quoted alone.' },
+          { name: 'Real questions', text: 'Headings use the words customers use, with a short answer under each one.' },
+          { name: 'Prices as text', text: 'A plain table replaces the picture, so people, search engines and AI assistants can all read it.' },
+          { name: 'Structured data', text: 'The business, its areas and its prices are also written in a format made for machines.' },
+        ],
+      },
+      limits: {
+        title: 'What this does not show',
+        items: [
+          'There are no traffic, ranking or sales results, because the company does not exist.',
+          'The page has not been tested in Google or in any AI assistant.',
+          'With a real client, I would start with their customers, competitors and Search Console data.',
+        ],
+      },
+      source: 'Checked on 26 December 2026 by opening both sample pages in a browser and counting what is on them.',
+    },
+  },
+  {
     id: 'rbnetwork',
     type: 'custom-build',
     tags: ['Own product', 'SEO'],
