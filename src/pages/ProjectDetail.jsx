@@ -19,6 +19,8 @@ export default function ProjectDetail() {
 
   const next = projects[(index + 1) % projects.length]
 
+  const figures = project.caseStudy && <CaseStudy {...project.caseStudy} />
+
   return (
     <PageTransition>
       <section className="page-hero wrap">
@@ -64,6 +66,8 @@ export default function ProjectDetail() {
         ))}
       </section>
 
+      {!project.picturesFirst && figures}
+
       <section className="wrap detail__media">
         {project.gallery ? (
           // Device mockups are shown whole: no parallax overscan, which would crop their edges.
@@ -89,7 +93,7 @@ export default function ProjectDetail() {
         )}
       </section>
 
-      {project.caseStudy && <CaseStudy {...project.caseStudy} />}
+      {project.picturesFirst && figures}
 
       <section className="wrap section detail__body">
         <Reveal>

@@ -83,10 +83,7 @@
   padding-top: 0;
   font-weight: 500;
 }
-.case__table td:nth-child(2) {
-  color: var(--rb-text-secondary);
-}
-.case__table td:nth-child(3) {
+.case__table td {
   font-weight: 500;
 }
 .case__chart {
@@ -150,4 +147,7 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.case__block .case__note {
+  margin-top: var(--s-4);
 }

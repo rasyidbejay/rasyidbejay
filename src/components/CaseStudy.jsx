@@ -2,7 +2,7 @@ import Reveal from './Reveal'
 
 // Figures for a project that has a `caseStudy` in src/data/projects.js. Every block is optional.
 // stats:   [{ value, label, note }]
-// compare: { title, before, after, rows: [{ label, before, after }] }   before and after are column names
+// compare: { title, note, before, after, rows: [{ label, before, after }] }   before and after are column names
 // chart:   { title, note, bars: [{ label, value }] }                    bars start at zero
 // steps:   { title, items: [{ when, text }] }
 // done:    { title, items: [{ name, text }] }
@@ -30,26 +30,29 @@ export default function CaseStudy({ stats, compare, chart, steps, done, limits, 
       {compare && (
         <Reveal className="case__block">
           <h2 className="md">{compare.title}</h2>
-          <table className="case__table">
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="sr-only">What was checked</span>
-                </th>
-                <th scope="col">{compare.before || 'Before'}</th>
-                <th scope="col">{compare.after || 'After'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {compare.rows.map((r) => (
-                <tr key={r.label}>
-                  <th scope="row">{r.label}</th>
-                  <td>{r.before}</td>
-                  <td>{r.after}</td>
+          <div>
+            <table className="case__table">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">What was checked</span>
+                  </th>
+                  <th scope="col">{compare.before || 'Before'}</th>
+                  <th scope="col">{compare.after || 'After'}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {compare.rows.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row">{r.label}</th>
+                    <td>{r.before}</td>
+                    <td>{r.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {compare.note && <p className="case__note">{compare.note}</p>}
+          </div>
         </Reveal>
       )}
 
