@@ -44,7 +44,7 @@ export default function World() {
   }, [])
 
   useEffect(() => {
-    open.current = (id) => navigate(`/projects/${id}`)
+    open.current = navigate
   }, [navigate])
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function World() {
         sound.current?.follow(state)
         if (state.chapter > 0) setHint(false)
       },
-      onOpen: (id) => open.current(id),
+      onOpen: (path) => open.current(path),
       onTap: (x) => sound.current?.tap(x),
       onSpin: () => setHint(false),
     })

@@ -118,6 +118,33 @@ body:has(.world-bar) .footer {
   letter-spacing: -0.05em;
   text-wrap: balance;
 }
+.home-tag {
+  margin-bottom: 14px;
+  color: var(--rb-accent);
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 500;
+}
+.home-services__title {
+  margin-bottom: 18px;
+  font-size: clamp(19px, 1.8vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.home-services a {
+  display: inline-block;
+  padding-block: 0.06em;
+  font-size: clamp(44px, 7.4vw, 124px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  transition: color 0.3s ease, translate 0.5s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-services a:hover {
+    color: var(--rb-accent);
+    translate: 0.16em 0;
+  }
+}
 .home-text {
   max-width: 23em;
   margin-top: 20px;
@@ -162,6 +189,9 @@ body:has(.world-bar) .footer {
 }
 
 @media (max-width: 760px) {
+  .home-services a {
+    font-size: min(13.4vw, 9svh);
+  }
   /* The tallest the screen gets, so the planet does not jump when the address bar hides */
   .world {
     height: 100lvh;

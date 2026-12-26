@@ -4,41 +4,29 @@ import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import Parallax from '../components/Parallax'
 import Magnetic from '../components/Magnetic'
-import { liveProjects } from '../data/projects'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { projects } from '../data/projects'
+import { usePageMeta } from '../hooks/usePageMeta'
+import NotFound from './NotFound'
 
 export default function ProjectDetail() {
   const { id } = useParams()
-  const index = liveProjects.findIndex((p) => p.id === id)
-  const project = liveProjects[index]
-  const next = liveProjects.length > 1 ? liveProjects[(index + 1) % liveProjects.length] : null
-  useDocumentTitle(project ? project.name : 'Project not found')
+  const index = projects.findIndex((p) => p.id === id)
+  const project = projects[index]
+  usePageMeta(`/projects/${id}`)
 
-  if (!project) {
-    return (
-      <PageTransition>
-        <section className="page-hero wrap">
-          <h1 className="lg">Project not found.</h1>
-          <p className="lead page-hero__sub">
-            <Link to="/projects" className="link">
-              ← Back to work
-            </Link>
-          </p>
-        </section>
-      </PageTransition>
-    )
-  }
+  if (!project) return <NotFound />
+
+  const next = projects[(index + 1) % projects.length]
 
   return (
     <PageTransition>
       <section className="page-hero wrap">
         <Reveal trigger="load">
-          <Link to="/projects" className="back link">
-            ← All work
-          </Link>
-        </Reveal>
-        <Reveal as="p" trigger="load" delay={100} className="overline section__label">
-          {project.category}
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/projects">Work</Link>
+            <span aria-hidden="true">/</span>
+            <Link to={`/projects?type=${project.type}`}>{project.category}</Link>
+          </nav>
         </Reveal>
         <SplitText as="h1" className="xl detail__name" text={project.name} trigger="load" />
         <Reveal as="p" trigger="load" delay={400} className="lead page-hero__sub">
@@ -64,8 +52,8 @@ export default function ProjectDetail() {
 
       <section className="wrap detail__meta">
         {[
-          ['Type', project.category],
           ['Role', project.role],
+          ['Tags', project.tags.join(', ')],
           ['Built with', project.tools[0]],
         ].map(([label, value]) => (
           <Reveal key={label}>
@@ -117,17 +105,24 @@ export default function ProjectDetail() {
         </Reveal>
       </section>
 
-      {next ? (
-        <Link to={`/projects/${next.id}`} className="next wrap" data-cursor="Next">
-          <p className="overline">Next project</p>
-          <span className="xl next__name">{next.name} →</span>
-        </Link>
-      ) : (
-        <Link to="/projects" className="next wrap" data-cursor="Open">
-          <p className="overline">More on the way</p>
-          <span className="xl next__name">All work →</span>
-        </Link>
-      )}
+      <section className="wrap want">
+        <Reveal as="p" className="lead">
+          Want something like this?
+        </Reveal>
+        <Reveal delay={80} className="want__links">
+          <Link className="btn" to={`/contact?service=${project.type}`}>
+            Start a project
+          </Link>
+          <Link className="btn btn--ghost" to={`/services#${project.type}`}>
+            {project.category} service
+          </Link>
+        </Reveal>
+      </section>
+
+      <Link to={`/projects/${next.id}`} className="next wrap" data-cursor="Next">
+        <p className="overline">Next project</p>
+        <span className="xl next__name">{next.name} →</span>
+      </Link>
     </PageTransition>
   )
 }

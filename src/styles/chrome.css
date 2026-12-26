@@ -11,6 +11,11 @@
   position: relative;
 }
 
+/* Built pages arrive with their text. The curtain waits until the script is running. */
+html:not(.is-live) .curtain {
+  display: none;
+}
+
 /* Navigation */
 .nav {
   position: fixed;

@@ -1,9 +1,12 @@
-// Single source of truth for Work: own products and immersive websites.
-// Items with `soon: true` are empty placeholders: listed, but not clickable and with no detail page.
-export const projects = [
+import { serviceById } from './services.js'
+
+// Single source of truth for Work. `type` is a service id from services.js and decides the filter
+// a project sits under. `tags` are extra labels, such as Backend, that do not get their own filter.
+const list = [
   {
     id: 'rbnetwork',
-    category: 'Own product',
+    type: 'hand-coded',
+    tags: ['Own product', 'SEO'],
     name: 'rbnetwork.my',
     subtitle: 'News and analysis on search and the web',
     title: 'rbnetwork.my',
@@ -18,7 +21,8 @@ export const projects = [
   },
   {
     id: 'gist',
-    category: 'Own product',
+    type: 'hand-coded',
+    tags: ['Own product', 'Frontend', 'Backend'],
     name: 'Gist',
     subtitle: 'The gist of every meeting',
     title: 'Gist',
@@ -48,7 +52,8 @@ export const projects = [
   },
   {
     id: 'the-snack-loft',
-    category: 'Immersive website',
+    type: 'immersive',
+    tags: ['Frontend'],
     name: 'The Snack Loft',
     subtitle: 'A playful site for a snack café',
     title: 'The Snack Loft',
@@ -69,7 +74,8 @@ export const projects = [
   },
   {
     id: 'muay-gear-th',
-    category: 'Immersive website',
+    type: 'immersive',
+    tags: ['Frontend', '3D'],
     name: 'Muay Gear TH',
     subtitle: 'A scroll-driven shop for Muay Thai gear',
     title: 'Muay Gear TH',
@@ -90,4 +96,6 @@ export const projects = [
   },
 ]
 
-export const liveProjects = projects.filter((p) => !p.soon)
+export const projects = list.map((p) => ({ ...p, category: serviceById[p.type].name }))
+
+export const projectsOfType = (type) => projects.filter((p) => p.type === type)

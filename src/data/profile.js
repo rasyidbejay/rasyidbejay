@@ -9,17 +9,19 @@ export const socials = [
 ]
 
 export const navLinks = [
+  { to: '/services', label: 'Services' },
   { to: '/projects', label: 'Work' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
 
 export const toolkit = [
+  { cat: 'Search', items: ['Technical SEO', 'On-page SEO', 'GEO', 'Structured data'] },
   {
     cat: 'Frontend',
-    items: ['React', 'Vue 3', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Redux'],
+    items: ['React', 'Vue 3', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Redux'],
   },
-  { cat: 'Styling & Motion', items: ['Tailwind', 'Figma'] },
+  { cat: 'Styling & Motion', items: ['Tailwind', 'GSAP', 'Three.js', 'Figma'] },
   { cat: 'Backend & DB', items: ['Node.js', 'Python', 'Flask', 'PostgreSQL', 'MongoDB', 'MySQL'] },
   { cat: 'DevOps & Tools', items: ['Git', 'GitHub', 'Docker', 'Vite'] },
   {

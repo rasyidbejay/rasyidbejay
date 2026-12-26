@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { navLinks, socials, email } from '../data/profile'
+import { services } from '../data/services'
 import { useClock } from '../hooks/useClock'
 import { scrollToTop } from '../lib/lenis'
 
@@ -25,6 +26,16 @@ export default function Footer() {
               {navLinks.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="overline">Services</p>
+            <ul>
+              {services.map(({ id, name }) => (
+                <li key={id}>
+                  <Link to={`/services#${id}`}>{name}</Link>
                 </li>
               ))}
             </ul>

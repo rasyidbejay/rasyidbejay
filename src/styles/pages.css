@@ -49,11 +49,30 @@
   color: var(--rb-text-secondary);
 }
 /* Project detail */
-.back {
-  display: inline-block;
+.crumbs {
+  display: flex;
+  gap: var(--s-2);
   margin-bottom: var(--s-6);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--rb-text-secondary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .crumbs a:hover {
+    color: var(--rb-text-primary);
+  }
+}
+.want {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-block: 0 var(--s-9);
+}
+.want__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
 }
 .detail__name {
   margin-top: var(--s-4);
@@ -310,9 +329,22 @@
     gap: 4px var(--s-4);
     font-size: 24px;
   }
-  .back {
+  .crumbs a {
     padding-block: 10px;
-    margin-bottom: var(--s-4);
+  }
+  .crumbs span {
+    padding-block: 10px;
+  }
+  .crumbs {
+    margin-bottom: var(--s-3);
+  }
+  .want {
+    padding-bottom: var(--s-8);
+  }
+  .want__links,
+  .want .btn {
+    width: 100%;
+    justify-content: center;
   }
   .detail__actions .magnetic,
   .detail__actions .btn {

@@ -3,10 +3,10 @@ import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import Parallax from '../components/Parallax'
 import { toolkit, certs, socials, email, location } from '../data/profile'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function About() {
-  useDocumentTitle('About')
+  usePageMeta('/about')
 
   return (
     <PageTransition>
@@ -19,7 +19,7 @@ export default function About() {
           <SplitText text="for the web." trigger="load" delay={120} />
         </h1>
         <Reveal as="p" trigger="load" delay={450} className="lead page-hero__sub">
-          Frontend developer. Clean code. Great UX.
+          Web development, SEO and GEO, from Kuala Lumpur.
         </Reveal>
       </section>
 

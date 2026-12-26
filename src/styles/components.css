@@ -214,9 +214,6 @@
 .work-row__thumb {
   display: none;
 }
-.work-row--soon .work-row__name {
-  color: var(--rb-text-tertiary);
-}
 
 .work-preview {
   position: fixed;
@@ -283,13 +280,6 @@
     height: auto;
     margin-bottom: var(--s-3);
     border-radius: var(--rb-radius-lg);
-  }
-  .work-row--soon {
-    padding: var(--s-5) 0;
-    border-top: 1px solid var(--rb-border);
-  }
-  .work-row--soon .work-row__name {
-    font-size: 28px;
   }
 }
 

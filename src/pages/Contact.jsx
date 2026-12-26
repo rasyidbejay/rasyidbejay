@@ -1,17 +1,21 @@
 import { useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import PageTransition from '../components/PageTransition'
 import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import Magnetic from '../components/Magnetic'
 import { email, phone, location, socials } from '../data/profile'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { serviceById } from '../data/services'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 const FORM_ENDPOINT = 'https://formspree.io/f/xldnzogn'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle')
   const formRef = useRef(null)
-  useDocumentTitle('Contact')
+  const [params] = useSearchParams()
+  const service = serviceById[params.get('service')]
+  usePageMeta('/contact')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -99,7 +103,7 @@ export default function Contact() {
           </div>
           <div className="field-input">
             <label htmlFor="subject">Subject</label>
-            <input id="subject" name="subject" type="text" placeholder="Project inquiry" required />
+            <input id="subject" name="subject" type="text" placeholder="Project inquiry" defaultValue={service ? `${service.name} project` : ''} required />
           </div>
           <div className="field-input">
             <label htmlFor="message">Message</label>

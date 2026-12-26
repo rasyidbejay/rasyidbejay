@@ -31,3 +31,11 @@ export function scrollToTop(immediate = true) {
   if (lenis) lenis.scrollTo(0, { immediate, force: true })
   else window.scrollTo(0, 0)
 }
+
+export function scrollToY(y, { immediate = false, duration = 1.2 } = {}) {
+  if (lenis) {
+    // Right after a page change Lenis still has the old page's height, and would stop there
+    lenis.resize()
+    lenis.scrollTo(y, { immediate, duration, force: true })
+  } else window.scrollTo(0, y)
+}

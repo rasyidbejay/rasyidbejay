@@ -8,23 +8,6 @@ function Row({ project, index, onEnter }) {
   const seen = useInView(ref, '0px 0px -8% 0px')
   const idx = String(index + 1).padStart(2, '0')
 
-  // Placeholder: listed, not clickable, no preview.
-  if (project.soon) {
-    return (
-      <div
-        ref={ref}
-        className={`work-row work-row--soon ${seen ? 'is-in' : ''}`}
-        style={{ '--i': index }}
-        onMouseEnter={onEnter}
-      >
-        <span className="work-row__idx tnum">{idx}</span>
-        <span className="work-row__name lg">{project.name}</span>
-        <span className="work-row__meta" />
-        <span className="work-row__arrow" aria-hidden="true" />
-      </div>
-    )
-  }
-
   return (
     <Link
       ref={ref}
@@ -39,7 +22,7 @@ function Row({ project, index, onEnter }) {
       <span className="work-row__name lg">{project.name}</span>
       <span className="work-row__meta">
         <span>{project.category}</span>
-        <span className="work-row__tools">{project.tools.slice(0, 3).join(' · ')}</span>
+        <span className="work-row__tools">{project.tags.join(' · ')}</span>
       </span>
       <span className="work-row__arrow" aria-hidden="true">
         →
@@ -88,16 +71,14 @@ export default function WorkList({ items }) {
   return (
     <div ref={list} className="work-list" onMouseLeave={() => setActive(-1)}>
       <div className="work-preview" ref={preview} data-on={active >= 0} aria-hidden="true">
-        {items.map((p, i) =>
-          p.soon ? null : (
-            <div key={p.id} className={`work-preview__item ${i === active ? 'is-active' : ''}`}>
-              {p.thumb || p.image ? <img src={p.thumb || p.image} alt="" decoding="async" /> : <span className="lg">{p.name}</span>}
-            </div>
-          ),
-        )}
+        {items.map((p, i) => (
+          <div key={p.id} className={`work-preview__item ${i === active ? 'is-active' : ''}`}>
+            <img src={p.thumb || p.image} alt="" decoding="async" />
+          </div>
+        ))}
       </div>
       {items.map((p, i) => (
-        <Row key={p.id} project={p} index={i} onEnter={() => setActive(p.soon ? -1 : i)} />
+        <Row key={p.id} project={p} index={i} onEnter={() => setActive(i)} />
       ))}
     </div>
   )

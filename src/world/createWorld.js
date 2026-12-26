@@ -1,6 +1,7 @@
 // A planet made of dots, drawn with plain WebGL2. Scrolling moves the camera around it.
 import { smoothstep, spread } from './noise'
-import { RADIUS, PANELS, flight } from './config'
+import { RADIUS, PANELS, flight, restingScroll } from './config'
+import { drawBlocks, drawShop } from './drawCards'
 import { createTouch } from './createTouch'
 import { DOTS_VERT, DOTS_FRAG, PANEL_VERT, PANEL_FRAG, CORE_VERT, CORE_FRAG } from './shaders'
 
@@ -62,7 +63,7 @@ function drawCode() {
 
 /**
  * Returns a function that stops the world and frees everything, or null if WebGL2 is missing.
- * onOpen receives a project id when its picture is tapped, onTap any other tap, onSpin the start of a drag.
+ * onOpen receives a page path when its picture is tapped, onTap any other tap, onSpin the start of a drag.
  * onFrame receives { speed, height, forming, chapter } on every drawn frame, for the sound.
  */
 export function createWorld(canvas, { small, still, images, onFrame, onOpen, onTap, onSpin }) {
@@ -203,7 +204,7 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
 
   const addPicture = (image, angle, width, amount, dot, opens) => {
     const w = 640
-    const h = Math.round((640 * image.naturalHeight) / image.naturalWidth)
+    const h = Math.round((640 * (image.naturalHeight || image.height)) / (image.naturalWidth || image.width))
     const { data } = pixels(image, w, h)
     const height = (width * h) / w
     const make = () => {
@@ -241,7 +242,7 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
       },
       { kind: PANEL, size: small ? 0.42 : 0.52, angle: PANELS.code, sharpens: true },
     )
-    addPanel(c, PANELS.code, width, height, y0, { isCode: true })
+    addPanel(c, PANELS.code, width, height, y0, { isCode: true, opens: '/services#seo-geo' })
   }
 
   const addStars = () =>
@@ -299,13 +300,15 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
       [images.rbnetwork, images.gist, images.snack, images.muay].map(load),
     )
     const size = small ? 0.55 : 0.8
+    const project = (id) => `/projects/${id}`
     for (const step of [
-      () => rb && addPicture(rb, PANELS.rbnetwork, 3.6, 75000, size, 'rbnetwork'),
-      () => gist && addPicture(gist, PANELS.gist, 4.1, 80000, size * 1.4, 'gist'),
-      () => snack && addPicture(snack, PANELS.snack, 3.6, 80000, size * 1.1, 'the-snack-loft'),
-      () => muay && addPicture(muay, PANELS.muay, 3.6, 80000, size * 1.1, 'muay-gear-th'),
-      () => rb && addPicture(rb, PANELS.page, 3.6, 75000, size),
       addCode,
+      () => addPicture(drawBlocks(), PANELS.wordpress, 3.6, 75000, size * 1.1, '/services#wordpress'),
+      () => addPicture(drawShop(), PANELS.shopify, 3.6, 75000, size * 1.1, '/services#shopify'),
+      () => rb && addPicture(rb, PANELS.rbnetwork, 3.6, 75000, size, project('rbnetwork')),
+      () => gist && addPicture(gist, PANELS.gist, 4.1, 80000, size * 1.4, project('gist')),
+      () => snack && addPicture(snack, PANELS.snack, 3.6, 80000, size * 1.1, project('the-snack-loft')),
+      () => muay && addPicture(muay, PANELS.muay, 3.6, 80000, size * 1.1, project('muay-gear-th')),
     ]) {
       if (stopped) return
       step()
@@ -319,14 +322,11 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
   let xs = []
   let slopes = []
   const measure = () => {
-    const vh = window.innerHeight
     xs = stops.map(([id], i) => {
       const el = document.getElementById(id)
       if (!el || i === 0) return i
-      const r = el.getBoundingClientRect()
-      const top = r.top + window.scrollY
-      if (i === stops.length - 1) return top
-      return top + (small ? r.height - vh : (r.height - vh) / 2)
+      if (i === stops.length - 1) return el.getBoundingClientRect().top + window.scrollY
+      return restingScroll(el, small)
     })
     for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + 1)
     // Smooth curve through every stop that never overshoots, so the flight does not pause or turn back
@@ -554,7 +554,7 @@ export function createWorld(canvas, { small, still, images, onFrame, onOpen, onT
           size *= 1 - smoothstep(4, 6, altitude)
         }
         if (s.ground === 'cap') {
-          if (altitude < 2.4 || (angle > 1.2 && angle < 5)) continue
+          if (altitude < 2.4 || (angle > 1.2 && angle < 5.1)) continue
           size *= smoothstep(2.4, 4.5, altitude)
         }
       }

@@ -1,0 +1,141 @@
+.page-hero--short {
+  padding-bottom: var(--s-7);
+}
+
+/* Services: the dot shape stays put while the services scroll past it */
+.services {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-6);
+  padding-inline: var(--gutter);
+}
+.services__stage {
+  position: sticky;
+  top: 0;
+  order: 2;
+  height: 100svh;
+}
+.dot-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: calc(var(--nav-h) + var(--s-5)) var(--s-8);
+}
+.service__line {
+  max-width: 17em;
+  margin-top: var(--s-5);
+}
+.service__text {
+  max-width: 34em;
+  margin-top: var(--s-4);
+}
+.service__includes {
+  width: 100%;
+  max-width: 34em;
+  margin-block: var(--s-6);
+  border-top: 1px solid var(--rb-border);
+}
+.service__includes li {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--rb-border);
+}
+.service__work {
+  margin-bottom: var(--s-5);
+}
+
+/* Work filters */
+.filters {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-6);
+}
+.filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius-pill);
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.filter[aria-current] {
+  background: var(--rb-text-primary);
+  border-color: var(--rb-text-primary);
+  color: var(--rb-bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .filter:hover {
+    border-color: var(--rb-text-primary);
+  }
+}
+.work-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--s-7);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--rb-border);
+}
+.work-empty__shape {
+  height: clamp(280px, 48svh, 520px);
+}
+.work-empty .body {
+  margin-top: var(--s-4);
+}
+
+@media (max-width: 800px) {
+  .services {
+    display: block;
+  }
+  /* The shape sits at the top of the screen and the text slides under it */
+  .services__stage {
+    z-index: 2;
+    height: 38svh;
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+    margin-inline: calc(var(--gutter) * -1);
+    background: linear-gradient(var(--rb-bg) 88%, transparent);
+    pointer-events: none;
+  }
+  .service {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: var(--s-6) var(--s-9);
+    /* Links to a service stop below the shape */
+    scroll-margin-top: 38svh;
+  }
+  .service .btn {
+    justify-content: center;
+  }
+  .service__includes {
+    margin-block: var(--s-5);
+  }
+  .filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .work-empty {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .work-empty__shape {
+    height: 34svh;
+  }
+}
