@@ -94,6 +94,59 @@ const list = [
       { src: '/muay-gear-size.webp', alt: 'Size guide with sliders for weight and height' },
     ],
   },
+  {
+    id: 'portfolio-seo',
+    type: 'seo-geo',
+    tags: ['Own product', 'Frontend'],
+    name: 'This portfolio',
+    subtitle: 'Its own SEO, before and after',
+    title: 'SEO case study: this portfolio, before and after',
+    role: 'SEO, GEO and build',
+    desc: 'The old version of this site looked blank to any crawler that does not run scripts. The new one is readable on every page.',
+    about:
+      'A React site often sends an almost empty page, then fills it in with scripts. Google can run those scripts. Many AI crawlers, including the ones from OpenAI, Anthropic and Perplexity, do not. So I changed how this site is built: every page is now written out in full before anyone asks for it.',
+    tools: ['React', 'Pre-built HTML pages', 'JSON-LD structured data', 'XML sitemap', 'Vercel'],
+    live: null,
+    github: 'https://github.com/rasyidbejay/rasyidbejay/commit/e4ddb00',
+    image: '/portfolio-seo.webp',
+    imageAlt: 'The Snack Loft page of this site with scripts turned off. Before: blank, 0 words. After: readable, 200 words.',
+    gallery: [],
+    caseStudy: {
+      compare: {
+        title: 'What a crawler gets without running scripts',
+        rows: [
+          { label: 'Words it can read', before: '0', after: '1,784 across 9 pages' },
+          { label: 'Page titles', before: '1, the same on every page', after: '9, one per page' },
+          { label: 'Descriptions', before: '1, the same on every page', after: '9, one per page' },
+          { label: 'Main headings', before: 'None', after: 'One on every page' },
+          { label: 'Structured data', before: 'None', after: 'On all 9 pages' },
+          { label: 'Canonical links', before: 'None', after: 'On all 9 pages' },
+          { label: 'Link preview tags', before: 'None', after: 'On all 9 pages' },
+          { label: 'Sitemap', before: 'None', after: 'Lists all 9 pages' },
+          { label: 'robots.txt', before: 'None', after: 'Yes, and points to the sitemap' },
+          { label: 'A wrong address', before: 'Says 200 OK', after: 'Says 404 not found' },
+        ],
+      },
+      done: {
+        title: 'What I changed',
+        items: [
+          { name: 'Full pages', text: 'The build writes one complete HTML file per page.' },
+          { name: 'One source', text: 'Titles, descriptions, structured data and the sitemap all come from one list, so they stay in step.' },
+          { name: 'Real errors', text: 'A wrong address now gets a proper not found page that search engines are told to skip.' },
+          { name: 'Services page', text: 'A new page that says what I do in plain text.' },
+        ],
+      },
+      limits: {
+        title: 'What this does not show yet',
+        items: [
+          'There are no traffic or ranking results. The new version went live on 26 December 2026.',
+          'With scripts running, the old pages did show their text, and most had their own title. The gap was for crawlers that do not run scripts.',
+          'The Services page is new, so its 320 words had no old version to compare with.',
+        ],
+      },
+      source: 'Measured on 26 December 2026 by building both versions from the code and opening every page with scripts turned off.',
+    },
+  },
 ]
 
 export const projects = list.map((p) => ({ ...p, category: serviceById[p.type].name }))
