@@ -4,6 +4,7 @@ import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import Parallax from '../components/Parallax'
 import Magnetic from '../components/Magnetic'
+import CaseStudy from '../components/CaseStudy'
 import { projects } from '../data/projects'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
@@ -87,6 +88,8 @@ export default function ProjectDetail() {
           </Reveal>
         )}
       </section>
+
+      {project.caseStudy && <CaseStudy {...project.caseStudy} />}
 
       <section className="wrap section detail__body">
         <Reveal>
