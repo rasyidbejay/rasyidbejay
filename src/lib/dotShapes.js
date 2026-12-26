@@ -52,7 +52,7 @@ const DRAW = {
     x.stroke()
   },
   // </>
-  'hand-coded'(x) {
+  'custom-build'(x) {
     x.lineWidth = 23
     x.beginPath()
     x.moveTo(72, 62)

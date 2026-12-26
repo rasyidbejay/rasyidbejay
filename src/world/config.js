@@ -16,7 +16,7 @@ export function flight(small) {
     ['w-seo-geo', ...at(PANELS.code + (small ? 0 : 0.1))],
     ['w-wordpress', ...at(PANELS.wordpress)],
     ['w-shopify', ...at(PANELS.shopify)],
-    ['w-hand-coded', ...at(PANELS.rbnetwork)],
+    ['w-custom-build', ...at(PANELS.rbnetwork)],
     ['w-gist', ...at(PANELS.gist)],
     ['w-immersive', ...at(PANELS.snack)],
     ['w-muay', ...at(PANELS.muay)],

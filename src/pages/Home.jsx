@@ -74,8 +74,8 @@ export default function Home() {
           </Link>
         </section>
 
-        <section className="home-sec" id="w-hand-coded">
-          <p className="home-tag">Hand-coded</p>
+        <section className="home-sec" id="w-custom-build">
+          <p className="home-tag">Custom Build</p>
           <h2 className="home-h2">rbnetwork.my</h2>
           <p className="home-text">A bilingual news and analysis site on SEO, AI search and web development.</p>
           <Link className="home-btn home-btn--ghost" to="/projects/rbnetwork">
@@ -84,7 +84,7 @@ export default function Home() {
         </section>
 
         <section className="home-sec" id="w-gist">
-          <p className="home-tag">Hand-coded</p>
+          <p className="home-tag">Custom Build</p>
           <h2 className="home-h2">Gist</h2>
           <p className="home-text">An AI meeting notetaker that answers questions and cites the exact second.</p>
           <Link className="home-btn home-btn--ghost" to="/projects/gist">

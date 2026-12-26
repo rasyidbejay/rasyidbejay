@@ -18,7 +18,7 @@ export const pages = [
     path: '/',
     title: `${NAME} | Web development, SEO and GEO in Kuala Lumpur`,
     description:
-      'Rashid Abdullah builds WordPress, Shopify, hand-coded and immersive websites, and gets them found on Google and in AI answers. Based in Kuala Lumpur, Malaysia.',
+      'Rashid Abdullah builds WordPress, Shopify, custom and immersive websites, and gets them found on Google and in AI answers. Based in Kuala Lumpur, Malaysia.',
     data: [
       { '@type': 'WebSite', name: NAME, url: `${SITE}/` },
       {
@@ -34,7 +34,7 @@ export const pages = [
   {
     path: '/services',
     title: `Services | ${NAME}`,
-    description: 'SEO and GEO, WordPress, Shopify, hand-coded websites and web apps, and immersive websites. See what each one includes.',
+    description: 'SEO and GEO, WordPress, Shopify, custom websites and web apps, and immersive websites. See what each one includes.',
     data: services.map((s) => ({
       '@type': 'Service',
       name: s.name,

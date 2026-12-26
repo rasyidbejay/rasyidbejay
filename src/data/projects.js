@@ -5,7 +5,7 @@ import { serviceById } from './services.js'
 const list = [
   {
     id: 'rbnetwork',
-    type: 'hand-coded',
+    type: 'custom-build',
     tags: ['Own product', 'SEO'],
     name: 'rbnetwork.my',
     subtitle: 'News and analysis on search and the web',
@@ -21,7 +21,7 @@ const list = [
   },
   {
     id: 'gist',
-    type: 'hand-coded',
+    type: 'custom-build',
     tags: ['Own product', 'Frontend', 'Backend'],
     name: 'Gist',
     subtitle: 'The gist of every meeting',

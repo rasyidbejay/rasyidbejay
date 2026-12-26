@@ -28,8 +28,8 @@ export const services = [
     includes: ['Theme setup and changes', 'Custom sections', 'Product and collection pages', 'Mobile shopping first', 'Speed and search basics'],
   },
   {
-    id: 'hand-coded',
-    name: 'Hand-coded',
+    id: 'custom-build',
+    name: 'Custom Build',
     line: 'Websites and web apps written from scratch.',
     text: 'For when a theme or a page builder gets in the way. Mostly frontend, with a backend when the project needs one.',
     includes: ['React, Next.js, Vue and Astro', 'Web apps and dashboards', 'APIs, databases and logins', 'AI features', 'Light and dark themes'],
