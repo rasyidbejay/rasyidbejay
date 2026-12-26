@@ -61,7 +61,7 @@ export const pages = [
   },
   ...projects.map((p) => ({
     path: `/projects/${p.id}`,
-    title: `${p.name} | ${NAME}`,
+    title: `${p.title} | ${NAME}`,
     description: p.desc,
     image: p.image,
     data: [

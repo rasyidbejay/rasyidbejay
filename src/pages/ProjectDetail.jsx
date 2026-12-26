@@ -19,6 +19,8 @@ export default function ProjectDetail() {
 
   const next = projects[(index + 1) % projects.length]
 
+  const figures = project.caseStudy && <CaseStudy {...project.caseStudy} />
+
   return (
     <PageTransition>
       <section className="page-hero wrap">
@@ -64,7 +66,7 @@ export default function ProjectDetail() {
         ))}
       </section>
 
-      {project.caseStudy && <CaseStudy {...project.caseStudy} />}
+      {!project.picturesFirst && figures}
 
       <section className="wrap detail__media">
         {project.gallery ? (
@@ -90,6 +92,8 @@ export default function ProjectDetail() {
           </Reveal>
         )}
       </section>
+
+      {project.picturesFirst && figures}
 
       <section className="wrap section detail__body">
         <Reveal>
