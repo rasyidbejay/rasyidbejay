@@ -95,7 +95,7 @@ const list = [
       'Terang, which is Malay for bright, puts the main finding first, then lets people look closer. They can change the dates, sort the searches, and see which AI assistants link to the shop. It ends with what was done and what to do next. The shop and its numbers are examples, not a real client.',
     tools: ['JavaScript', 'SVG charts', 'No libraries', 'Readable without scripts', 'Automated tests', 'Save as PDF'],
     live: 'https://terang-reader.netlify.app',
-    github: null,
+    github: 'https://github.com/rasyidbejay/terang',
     image: '/terang-overview.webp',
     imageAlt: 'Terang report overview with the headline Google clicks grew 66% as the rain came in',
     gallery: [
