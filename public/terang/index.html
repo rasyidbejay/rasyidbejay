@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terang | See what AI crawlers can read on your page</title>
+    <meta name="description" content="Paste a page's HTML and see the text a crawler gets when it does not run scripts, with 12 checks and how to fix each one. Free, and nothing leaves your browser.">
+    <meta name="theme-color" content="#ffd21f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141310'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffd21f'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Terang",
+        "description": "Shows the text a crawler gets from a page when it does not run scripts, with 12 checks.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MYR" },
+        "creator": { "@type": "Person", "name": "Rashid Abdullah" }
+      }
+    </script>
+  </head>
+  <body class="lit">
+    <header>
+      <a class="logo" href="#top"><i aria-hidden="true"></i>Terang</a>
+      <nav><a href="#checks">Checks</a><a href="#questions">Questions</a></nav>
+    </header>
+
+    <main id="top">
+      <h1>Is your page lit, or&nbsp;left in the dark?</h1>
+      <p class="intro">Many AI crawlers do not run scripts. Paste a page and see what is left for them to read.</p>
+
+      <div class="switch" role="group" aria-label="Choose a page">
+        <button type="button" data-sample="ready" aria-pressed="true">Readable sample</button>
+        <button type="button" data-sample="blank" aria-pressed="false">Blank sample</button>
+        <button type="button" id="own" aria-pressed="false">Use my page</button>
+      </div>
+
+      <section class="tool" aria-label="Page reader">
+        <div class="code">
+          <label for="source">The page's HTML</label>
+          <textarea id="source" spellcheck="false" autocomplete="off" placeholder="In your browser, open the page, choose View source, copy everything and paste it here."></textarea>
+        </div>
+        <div class="paper">
+          <p class="count" aria-live="polite"><strong id="count">0</strong> <span id="unit">words a crawler can read</span></p>
+          <div id="page" tabindex="0" role="region" aria-label="Text a crawler can read"></div>
+        </div>
+      </section>
+
+      <section id="checks" class="checks">
+        <h2><span id="score">0 of 12</span> checks passed</h2>
+        <ul id="list"></ul>
+      </section>
+
+      <section id="questions" class="questions">
+        <h2>Questions</h2>
+        <div>
+          <h3>Why would a page be blank?</h3>
+          <p>Some sites send an almost empty page, then fill it in with JavaScript. People see the result. A crawler that does not run JavaScript sees only the empty page.</p>
+          <h3>Does passing mean AI will quote me?</h3>
+          <p>No. It means the page can be read. Whether an assistant uses it also depends on what the page says and who else trusts it.</p>
+          <h3>Where does my HTML go?</h3>
+          <p>Nowhere. The page is read inside your browser and is never uploaded or saved.</p>
+          <h3>What can it miss?</h3>
+          <p>It reads one page at a time. It does not check speed, robots.txt, links from other sites, or text hidden with CSS.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Terang is Malay for bright. Made by Rashid Abdullah. Kedai Payung Hujan, the shop in the samples, is made up.</p>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
