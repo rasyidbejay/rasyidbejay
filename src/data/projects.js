@@ -96,8 +96,8 @@ const list = [
     tools: ['React', 'Pre-built HTML pages', 'JSON-LD structured data', 'XML sitemap', 'Vercel'],
     live: null,
     github: 'https://github.com/rasyidbejay/rasyidbejay/commit/e4ddb00',
-    image: '/portfolio-seo.webp',
-    imageAlt: 'The Snack Loft page of this site with scripts turned off. Before: blank, 0 words. After: readable, 200 words.',
+    image: '/portfolio-home.webp',
+    imageAlt: 'The home page of this portfolio, with a planet made of dots behind the name Rashid Abdullah',
     gallery: [],
     picturesFirst: true,
     caseStudy: {
