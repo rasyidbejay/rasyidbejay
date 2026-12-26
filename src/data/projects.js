@@ -4,6 +4,85 @@ import { serviceById } from './services.js'
 // a project sits under. `tags` are extra labels, such as Backend, that do not get their own filter.
 const list = [
   {
+    id: 'rbnetwork-seo',
+    type: 'seo-geo',
+    tags: ['Own product', 'SEO', 'GEO', 'Two languages'],
+    name: 'rbnetwork.my in search',
+    subtitle: 'The first two months of a new site on Google',
+    title: 'rbnetwork.my in search',
+    role: 'SEO, writing and build',
+    desc: 'How a brand new site in English and Bahasa Melayu reached 812 Google impressions in its first two months.',
+    about:
+      'rbnetwork.my is my own site about SEO, AI search and web development, so I run it the way I would run a client site. Every article is written in English and in Malay, and each version has its own page. The early lesson is useful for any Malaysian business: on both articles I compared, the Malay page ranked higher than the English one. Across the whole site, though, Malay pages were shown about a quarter as often.',
+    tools: ['Astro', 'Google Search Console', 'Structured data', 'English + Bahasa Melayu', 'Hreflang', 'RSS'],
+    live: 'https://rbnetwork.my',
+    github: null,
+    image: '/rbnetwork-seo.webp',
+    imageAlt: 'rbnetwork.my home page with the headline Search is being rewritten beside a 3D Earth',
+    gallery: [
+      { src: '/rbnetwork-seo-en.webp', alt: 'The Malay SEO guide in English on rbnetwork.my' },
+      { src: '/rbnetwork-seo-ms.webp', alt: 'The same guide in Bahasa Melayu on its own page' },
+    ],
+    caseStudy: {
+      stats: [
+        { value: '812', label: 'Google impressions', note: '15 October to 14 December 2026' },
+        { value: '9', label: 'Google clicks', note: 'Same period, all on English pages' },
+        { value: '55', label: 'Pages shown in Google', note: '29 in English, 26 in Malay' },
+        { value: '1 day', label: 'From launch to first impression', note: 'Live 16 October, in Google 17 October' },
+      ],
+      steps: {
+        title: 'How it went',
+        items: [
+          { when: '16 October 2026', text: 'The site goes live and is added to Search Console.' },
+          { when: '17 October', text: 'Google starts showing its pages in search results.' },
+          { when: '23 October', text: 'The first article is published, in English and Malay.' },
+          { when: '14 December', text: 'Google counts 5 clicks in the past 28 days.' },
+          { when: '22 December', text: 'Article number 24 is published.' },
+        ],
+      },
+      compare: {
+        title: 'Malay ranked higher, English was seen more',
+        note: 'For average position, a lower number is better. Positions are for two articles that exist in both languages.',
+        before: 'English',
+        after: 'Malay',
+        rows: [
+          { label: 'Impressions', before: '641', after: '171' },
+          { label: 'Clicks', before: '9', after: '0' },
+          { label: 'Average position, spam update article', before: '24.7', after: '12.6' },
+          { label: 'Average position, AI-built website article', before: '59.6', after: '15.2' },
+        ],
+      },
+      chart: {
+        title: 'Articles published',
+        note: 'Each article counts once and has an English and a Malay page. October starts on the 23rd and December runs to the 22nd.',
+        bars: [
+          { label: 'October', value: 11 },
+          { label: 'November', value: 9 },
+          { label: 'December', value: 4 },
+        ],
+      },
+      done: {
+        title: 'What I set up',
+        items: [
+          { name: 'Two languages', text: 'All 62 pages in the sitemap link to their English or Malay twin with hreflang.' },
+          { name: 'Clean indexing', text: 'All 62 load without a redirect, and each has a canonical link, a description and one main heading.' },
+          { name: 'Structured data', text: 'All 48 article pages carry article and breadcrumb data. 44 of them also carry their questions and answers.' },
+          { name: 'Ready for AI answers', text: 'Articles open with a short summary, answer real questions and list their sources. AI crawlers are allowed in.' },
+        ],
+      },
+      limits: {
+        title: 'What this does not show yet',
+        items: [
+          'Two months is early, and 9 clicks is a small number. One small site is an example, not a rule.',
+          'I have not measured how often AI assistants mention or link to the site.',
+          'The site has no link strength yet. Its Ahrefs Domain Rating was 0 on 26 December 2026.',
+        ],
+      },
+      source:
+        'Search figures: Google Search Console, 15 October to 14 December 2026. Page checks: every page in the sitemap, 26 December 2026.',
+    },
+  },
+  {
     id: 'rbnetwork',
     type: 'custom-build',
     tags: ['Own product', 'SEO'],

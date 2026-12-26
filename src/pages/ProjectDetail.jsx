@@ -64,6 +64,8 @@ export default function ProjectDetail() {
         ))}
       </section>
 
+      {project.caseStudy && <CaseStudy {...project.caseStudy} />}
+
       <section className="wrap detail__media">
         {project.gallery ? (
           // Device mockups are shown whole: no parallax overscan, which would crop their edges.
@@ -88,8 +90,6 @@ export default function ProjectDetail() {
           </Reveal>
         )}
       </section>
-
-      {project.caseStudy && <CaseStudy {...project.caseStudy} />}
 
       <section className="wrap section detail__body">
         <Reveal>
