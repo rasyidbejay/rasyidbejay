@@ -4,7 +4,7 @@ import { projects } from './projects.js'
 import { services } from './services.js'
 import { email, socials } from './profile.js'
 
-export const SITE = 'https://rasyidbejay.vercel.app'
+export const SITE = 'https://www.rasyidbejay.com'
 const NAME = 'Rashid Abdullah'
 const person = { '@type': 'Person', '@id': `${SITE}/#rashid`, name: NAME, url: `${SITE}/` }
 
