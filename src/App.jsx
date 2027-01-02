@@ -4,7 +4,6 @@ import { AnimatePresence } from 'framer-motion'
 import { ThemeProvider } from './context/ThemeProvider'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
 import Projects from './pages/Projects'
@@ -26,7 +25,6 @@ function AnimatedRoutes() {
       }}
     >
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/projects" element={<Projects />} />

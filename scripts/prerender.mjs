@@ -6,6 +6,7 @@ import { pages, notFound, render, SITE } from '../dist-ssr/entry-server.js'
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const template = await readFile('dist/index.html', 'utf8')
+const room = await readFile('room/home.html', 'utf8') // the home page is the 3D room, a plain page without React
 
 function build({ path, title, description, image = '/og.jpg', data }) {
   const url = SITE + path
@@ -26,6 +27,7 @@ function build({ path, title, description, image = '/og.jpg', data }) {
       `<script type="application/ld+json">${graph}</script>`,
     )
   } else tags.push('<meta name="robots" content="noindex" />')
+  if (path === '/') return room.replace('<!--head-->', () => tags.join('\n'))
   return template.replace('<!--head-->', () => tags.join('\n    ')).replace('<!--app-->', () => render(path))
 }
 

@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="footer wrap">
       <div className="footer__top">
-        <Link to="/" className="footer__logo">
+        <Link to="/" reloadDocument className="footer__logo">
           Rashid
           <br />
           Abdullah
@@ -21,7 +21,7 @@ export default function Footer() {
             <p className="overline">Pages</p>
             <ul>
               <li>
-                <Link to="/">Home</Link>
+                <Link to="/" reloadDocument>Home</Link>
               </li>
               {navLinks.map(({ to, label }) => (
                 <li key={to}>

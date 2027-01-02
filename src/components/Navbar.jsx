@@ -39,7 +39,7 @@ export default function Navbar() {
   return (
     <>
       <header className={`nav ${hidden && !open ? 'nav--hidden' : ''}`}>
-        <Link to="/" className="nav__logo">
+        <Link to="/" reloadDocument className="nav__logo">
           Rashid Abdullah
         </Link>
 

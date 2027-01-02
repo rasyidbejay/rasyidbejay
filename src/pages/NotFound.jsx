@@ -14,7 +14,7 @@ export default function NotFound() {
           <Link to="/projects" className="btn">
             See my work
           </Link>
-          <Link to="/" className="btn btn--ghost">
+          <Link to="/" reloadDocument className="btn btn--ghost">
             Go home
           </Link>
         </p>

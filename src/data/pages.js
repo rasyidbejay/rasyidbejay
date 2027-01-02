@@ -16,6 +16,7 @@ const crumbs = (...items) => ({
 export const pages = [
   {
     path: '/',
+    image: '/og-room.jpg',
     title: `${NAME} | Web development, SEO and GEO in Kuala Lumpur`,
     description:
       'Rashid Abdullah builds WordPress, Shopify, custom and immersive websites, and gets them found on Google and in AI answers. Based in Kuala Lumpur, Malaysia.',
